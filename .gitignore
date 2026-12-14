@@ -7,3 +7,4 @@ Frontend/.env.local
 Frontend/.env.*.local
 *.user
 *.suo
+Prompts/
