@@ -1,3 +1,7 @@
 <Solution>
   <Project Path="smart-archive.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartArchive.Tests/SmartArchive.Tests.csproj" />
+    <Project Path="tests/SmartArchive.IntegrationTests/SmartArchive.IntegrationTests.csproj" />
+  </Folder>
 </Solution>

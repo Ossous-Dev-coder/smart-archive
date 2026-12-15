@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <DefaultItemExcludes>$(DefaultItemExcludes);Frontend/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Frontend/**;tests/**</DefaultItemExcludes>
     <UserSecretsId>47734653-d2a5-4982-a08a-53652bcc2e89</UserSecretsId>
   </PropertyGroup>
 

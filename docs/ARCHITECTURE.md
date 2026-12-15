@@ -21,13 +21,13 @@ flowchart LR
     Answer -. optional .-> External[Groq]
 ```
 
-| Entry point | Responsibility and current boundary |
-| --- | --- |
-| [Frontend](../Frontend/src/api.ts) | Vite proxies requests to the API. React holds the latest answer and session upload list. No account or library state is loaded. |
-| [POST /api/documents](../Controllers/DocumentsController.cs) | Validates multipart input and extracts text. The indexing service embeds and saves all chunks before HTTP 201. |
-| [POST /api/questions](../Controllers/QuestionsController.cs) | Validates and trims the question. The answering service retrieves passages, requests a quote and verifies it before returning a citation. |
-| [Composition root](../Program.cs) | Registers singleton Npgsql data source and repository, scoped application services and typed HTTP clients. Configures Problem Details, exception handling, HTTPS redirection and development OpenAPI. |
-| [Persistence](../Data/DocumentChunkRepository.cs) | Parameterized SQL and transactional batch writes. Retrieval filters only by embedding model. Neither endpoint requires an authenticated user. |
+| Entry point                                                  | Responsibility and current boundary                                                                                                                                                                   |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Frontend](../Frontend/src/api.ts)                           | Vite proxies requests to the API. React holds the latest answer and session upload list. No account or library state is loaded.                                                                       |
+| [POST /api/documents](../Controllers/DocumentsController.cs) | Validates multipart input and extracts text. The indexing service embeds and saves all chunks before HTTP 201.                                                                                        |
+| [POST /api/questions](../Controllers/QuestionsController.cs) | Validates and trims the question. The answering service retrieves passages, requests a quote and verifies it before returning a citation.                                                             |
+| [Composition root](../Program.cs)                            | Registers singleton Npgsql data source and repository, scoped application services and typed HTTP clients. Configures Problem Details, exception handling, HTTPS redirection and development OpenAPI. |
+| [Persistence](../Data/DocumentChunkRepository.cs)            | Parameterized SQL and transactional batch writes. Retrieval filters only by embedding model. Neither endpoint requires an authenticated user.                                                         |
 
 The API reads `ConnectionStrings:Docs`, `Ollama:BaseUrl` and model settings from server configuration. `Chat:Provider` selects Ollama by default or Groq at startup. The existing interface selects quotes. Streaming and query rewriting will require additional capabilities in Phase 6.
 

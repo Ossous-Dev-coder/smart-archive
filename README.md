@@ -30,6 +30,20 @@ Sample documents are in [rag-test-files](rag-test-files), and [smart-archive.htt
 - For the default Ollama answer provider, set `Ollama:AnswerModel`. To use Groq for quote selection, set `Chat:Provider` to `Groq` and configure `Groq:Model` and `GROQ_API_KEY`. Embeddings still use Ollama.
 - From the repository root, run `dotnet run --launch-profile https`. In a second terminal, run `npm ci` and `npm run dev` from [Frontend](Frontend). Open the URL printed by Vite.
 
+## Backend tests
+
+Run these commands from the repository root with the .NET 10 SDK or a compatible newer SDK and the .NET 10 runtime.
+
+```powershell
+# Unit tests only
+dotnet test tests/SmartArchive.Tests
+
+# Entire backend suite, including integration tests
+dotnet test smart-archive.slnx
+```
+
+Integration tests require a running Docker engine with Linux containers. Testcontainers starts a disposable `pgvector/pgvector:pg18` database and applies [Data/Schema.sql](Data/Schema.sql). The first run may download container images. The in-process API uses deterministic embeddings and answer selections. No development database, Ollama service or Groq key is required.
+
 ## Proposed next features
 
 1. **Document library** — list indexed files across sessions and let users delete or re-index them.
