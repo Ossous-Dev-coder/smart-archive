@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using SmartArchive.Data;
+using SmartArchive.Features.Identity;
 using SmartArchive.Services;
 using Npgsql;
 
@@ -13,6 +16,12 @@ builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(services => NpgsqlDataSource.Create(
     services.GetRequiredService<IConfiguration>().GetConnectionString("Docs")
         ?? throw new InvalidOperationException("Configure ConnectionStrings:Docs.")));
+builder.Services.AddDbContext<ApplicationDbContext>((services, options) =>
+    options.UseNpgsql(services.GetRequiredService<NpgsqlDataSource>()));
+builder.Services.AddIdentityCore<ApplicationUser>()
+    .AddRoles<IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
 builder.Services.AddSingleton<DocumentChunkRepository>();
 builder.Services.AddScoped<DocumentIndexingService>();
 builder.Services.AddScoped<QuestionAnsweringService>();

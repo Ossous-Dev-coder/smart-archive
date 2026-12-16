@@ -17,6 +17,12 @@
 
 The primary key is `(document_id, chunk_number)`. The script defines no parent document, foreign keys, vector index or migration history. Original bytes, uploader, timestamps and page boundaries cannot be recovered reliably from overlapping chunks.
 
+## Phase 1 Identity foundation
+
+[ApplicationDbContext](../Data/ApplicationDbContext.cs) shares the existing Npgsql data source with the chunk repository. The scoped context maps ASP.NET Core Identity users and roles with UUID keys. The repository still owns `document_chunks`, which is outside the EF Core model.
+
+[ApplicationUser](../Features/Identity/ApplicationUser.cs) initializes `CreatedAt` in UTC and defaults `IsActive` to false. Account creation will need to set the active state explicitly. Identity managers and stores are registered, but no migration or authentication endpoints have been added. The existing API routes remain unauthenticated.
+
 ## Proposed logical model
 
 Names below describe relationships. Follow Identity conventions for physical tables. Prefer UUID identifiers and UTC instants stored as `timestamptz`. Use composite keys for joins. The diagram omits auxiliary Identity tables and actor references for readability.
